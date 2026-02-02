@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine? 💜</title>
+
+<style>
+/* 🌌 RADIANT PURPLE BACKGROUND */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at center,
+    #a855f7,
+    #6b21a8,
+    #3b0764
+  );
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  animation: glowShift 12s ease-in-out infinite;
+}
+
+/* ✨ SOFT GLOW OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.18),
+    rgba(168, 85, 247, 0.15),
+    rgba(59, 7, 100, 0.85)
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 🌬 BACKGROUND BREATHING EFFECT */
+@keyframes glowShift {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+  100% { filter: brightness(1); }
+}
+
+/* 💌 CARD */
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  z-index: 10;
+  animation: popIn 1s ease;
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.35),
+    0 0 80px rgba(168, 85, 247, 0.35);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #e63946; }
+p { color: #555; margin-bottom: 30px; }
+
+.buttons {
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #e63946;
+  color: white;
+}
+
+#noBtn {
+  background: #eee;
+  position: absolute;
+  left: 55%;
+}
+
+.message {
+  display: none;
+  font-size: 22px;
+  color: #e63946;
+  margin-top: 20px;
+}
+
+/* ❤️ HEARTS & CONFETTI */
+.heart, .confetti {
+  position: absolute;
+  z-index: 9999;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1 id="question">Kitty, will you be my Valenti
